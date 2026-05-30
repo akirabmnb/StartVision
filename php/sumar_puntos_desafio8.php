@@ -1,0 +1,33 @@
+<?php
+include("bd.php");
+include("seguridad.php");
+
+$id_usuario = $_SESSION['id_usuario'];
+$id_desafio = 8;
+$puntos = 60;
+
+$sql_check = "SELECT puntos_ganados FROM usuario_desafio 
+              WHERE id_usuario='$id_usuario' AND id_desafio='$id_desafio'";
+$res_check = mysqli_query($conn, $sql_check);
+
+if (mysqli_num_rows($res_check) > 0) {
+    $row_check = mysqli_fetch_assoc($res_check);
+    if ($row_check['puntos_ganados'] > 0) {
+        echo "<script>alert('⚠️ Ya completaste este desafío y no puedes sumar más puntos.'); window.location='ranking.php';</script>";
+        exit;
+    } else {
+        $sql_update = "UPDATE usuario_desafio 
+                       SET estado='Completado', puntos_ganados='$puntos' 
+                       WHERE id_usuario='$id_usuario' AND id_desafio='$id_desafio'";
+        mysqli_query($conn, $sql_update);
+        echo "<script>alert('✅ Se sumaron $puntos puntos del Desafío 8'); window.location='ranking.php';</script>";
+        exit;
+    }
+} else {
+    $sql_insert = "INSERT INTO usuario_desafio (id_usuario, id_desafio, estado, puntos_ganados)
+                   VALUES ('$id_usuario', '$id_desafio', 'Completado', '$puntos')";
+    mysqli_query($conn, $sql_insert);
+    echo "<script>alert('✅ Se sumaron $puntos puntos del Desafío 8'); window.location='ranking.php';</script>";
+    exit;
+}
+?>

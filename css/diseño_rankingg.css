@@ -1,0 +1,371 @@
+html, body {
+  height: 100%;   /* ocupa toda la altura de la ventana */
+  margin: 0;      /* elimina márgenes por defecto */
+}
+
+body {
+  display: flex;                /* usa flexbox para organizar */
+  flex-direction: column;       /* organiza en columna (header, contenido, footer) */
+  font-family: Arial, sans-serif; 
+  background-color: #d6efff;    
+  background-image: url("../img/fondito.png"); 
+  background-position: top, bottom; /* coloca la imagen arriba y abajo */
+  background-repeat: no-repeat, no-repeat; /* evita que se repita */
+  background-size: 100% auto, 100% auto; /* ajusta ancho completo */
+}
+
+/* Header  */
+header {
+  position: fixed;              /* se mantiene fijo en la parte superior */
+  top: 0; left: 0; right: 0;    /* ocupa todo el ancho */
+  background-color: #73bde4;   
+  color: white;                 
+  display: flex;                
+  justify-content: space-between; 
+  align-items: center;          
+  height: 50px;                 
+  padding: 0 40px;              
+  z-index: 1000;                /* prioridad para estar encima */
+}
+
+header .ArribaTxt {
+  font-size: 20px;              
+  font-weight: bold;            
+}
+
+/* Menú lateral  */
+.MenuLateral {
+  position: fixed;              /* fijo en la izquierda */
+  top: 50px; left: 0;           /* debajo del header */
+  width: 60px;                  
+  height: calc(100% - 60px);    /* ocupa todo el alto menos header y footer */
+  background-color: #2066cf;    
+  transition: width 0.4s;       /* animación al abrir */
+  display: flex;               
+  flex-direction: column;       
+  align-items: flex-start;      /* alinea a la izquierda */
+  padding-top: 10px;            /* espacio arriba */
+  z-index: 500;                 /* prioridad media osea no como el de 1000 del header */
+  box-shadow: 1px 0 3px rgba(0,0,0,0.3); 
+}
+
+/*  Aqui es el marcador del menu lateral aqui puedo ver en que pagina estoy */
+.MenuLateral a.activo {
+  background-color: #3a0a85;    /* color de fondo activo */
+  color: white;                 
+  font-weight: bold;            
+  border-left: 4px solid #ffffff; /* borde blanco a la izquierda */
+}
+
+/* Menu que se abre  */
+.MenuLateral.open {
+  width: 200px;                 /* ancho cuando se abre */
+}
+
+/* Diseño de los links */
+.MenuLateral a {
+  display: flex;                /* icono y el texto en fila */
+  align-items: center;         
+  gap: 10px;                    /* espacio entre icono y texto */
+  padding: 12px 20px;           /* espacio interno */
+  text-decoration: none;        /* sin subrayado */
+  color: white;                 
+  font-size: 16px;              
+  width: 100%;                 
+  box-sizing: border-box;       /* incluye padding en el ancho */
+  transition: background 0.3s;  /* animación al pasar el mouse */
+}
+
+.MenuLateral a:hover {
+  background-color: #2c0a6e;    /* color al pasar el mouse */
+}
+
+.MenuLateral .text {
+  display: none;                /* oculta texto  */
+}
+
+.MenuLateral.open .text {
+  display: inline;              /* muestra el texto cuando esta abierto */
+}
+
+/*  Botón para abrir/cerrar menu */
+.menu-btn {
+  font-size: 24px;              /* tamaño del icono */
+  cursor: pointer;              /* cursor tipo mano */
+  background: none;             /* sin fondo */
+  border: none;                 /* sin borde */
+  color: white;                 
+  margin: 10px 20px;            /* espacio alrededor */
+  align-self: center;       /* alineado a la izquierda */
+  transition: all 0.3s ease;    /* animacionsita lo que tarda en abrir */
+}
+
+.MenuLateral.open .menu-btn {
+  align-self: center;           /* centrado cuando está abierto */
+  margin: 10px auto;          
+}
+
+
+
+.usuario-menu {
+  position: relative;
+  display: inline-block;
+}
+
+.usuario-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: #003366; /* azul oscuro */
+}
+
+.menu-usuario {
+  display: none;
+  position: absolute;
+  right: 0;
+  background-color: white;
+  min-width: 150px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  z-index: 1;
+}
+
+.menu-usuario a {
+  color: black;
+  padding: 10px;
+  text-decoration: none;
+  display: block;
+}
+
+.menu-usuario a:hover {
+  background-color: #f1f1f1;
+}
+
+
+
+
+
+/* DE AQUI PA ABAJO CONTENIDO*/
+/* DE AQUI PA ABAJO CONTENIDO*/
+/* DE AQUI PA ABAJO CONTENIDO*/
+
+.contenido {
+  flex: 1;
+  margin-top: 115px;
+  margin-left: 60px;
+  padding: 20px;
+  transition: margin-left 0.3s;
+  display: flex;
+  justify-content: center; 
+  align-items: flex-start;
+}
+
+.MenuLateral.open ~ .contenido {
+  margin-left: 200px;           /* ajusta margin cuando menú está abierto */
+}
+
+.CajaGrande {
+  width: 90%;  
+  height: 500px; 
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Caja que contiene la lista de rangos  */
+.CajaRangos {
+  width: 40%;                          
+  background-color: #fff;               
+  border-radius: 12px;                  
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  padding: 20px;                     
+}
+
+/* Título de la sección de ranking  */
+.titulo-ranking {
+  text-align: center;                   
+  font-size: 22px;                       
+  font-weight: bold;                   
+  margin-bottom: 20px;                   
+  color: #2066cf;                       
+}
+
+/*Cada rango dentro de la lista */
+.rango {
+  display: flex;                      
+  align-items: center;                 
+  gap: 15px;                             
+  background: #f9f9ff;                
+  border-radius: 10px;                  
+  padding: 10px;                         
+  margin-bottom: 15px;                 
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1); 
+}
+
+/*Logo de cada rango */
+.logo-rango {
+  width: 50px;                         
+  height: 50px;                        
+  object-fit: contain;                   
+}
+
+/*  Texto rango */
+.rango p {
+  font-size: 18px;                      
+  font-weight: bold;                   
+  margin: 0;                             
+}
+
+/* Puntos del rango  */
+.rango span {
+  margin-left: auto;                   
+  font-size: 14px;                      
+  color: #555;                         
+}
+
+/* Contenedor  que divide rango actual y lista  */
+.contenido {
+  flex: 1;                             
+  margin-top: 115px;                     
+  margin-left: 60px;                     
+  padding: 20px;                       
+  display: flex;                         
+  justify-content: space-between;       
+  align-items: flex-start;             
+}
+
+/* Caja del rango actual  */
+.CajaActual {
+  width: 55%;                           
+  height: 89%;                          
+  background-color: #fff;               
+  border-radius: 12px;                   
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  text-align: center;                    
+  padding: 30px;                        
+}
+
+/*  Logo grande del rango actual  */
+.logo-actual {
+  width: 250px;                         
+  height: 200px;                        
+  margin: 20px 0;                       
+}
+
+/*  Texto del rango actual  */
+.rango-actual {
+  font-size: 22px;                     
+  font-weight: bold;                  
+  color: #2066cf;                      
+}
+
+.btn-info {
+  margin-top: 20px;                      
+  padding: 10px 20px;                  
+  border: none;                          
+  background: #8831a8;                 
+  color: #fff;                          
+  border-radius: 8px;                  
+  cursor: pointer;
+  text-decoration: none;                       
+  display: inline-block;               /* 🔹 necesario para que se pueda escalar */
+  transition: transform 0.3s ease;     /* 🔹 animación suave */
+}
+
+.btn-info:hover {
+  transform: scale(1.08);              /* 🔹 se agranda un 8% al pasar el mouse */
+}
+
+
+/*  Footer  */
+.pie {
+  background-color: #66a7df;            
+  color: white;                        
+  text-align: center;                   
+  padding: 15px;                        
+  margin-top: auto;                      
+  z-index: 2000;                       
+}
+
+
+/* ============================= */
+/* RESPONSIVIDAD GENERAL         */
+/* ============================= */
+
+@media (max-width: 1024px) {
+  .CajaContenedor {
+    flex-direction: column;   /* calculadoras una arriba de otra */
+    align-items: center;
+    gap: 30px;
+  }
+
+  .CajaBlanca {
+    width: 95%;
+    height: auto;             /* que se ajuste al contenido */
+    padding: 20px;
+  }
+
+  .calculadora,
+  .calculadora-ahorro {
+    margin: 20px auto;
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+    padding: 10px;
+    height: auto;
+  }
+
+  .MenuLateral {
+    position: relative;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    justify-content: space-around;
+  }
+
+  .MenuLateral a {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .MenuLateral .text { display: inline; }
+
+  .contenido {
+    margin-left: 0;
+    margin-top: 80px;
+    padding: 10px;
+  }
+
+  .CajaBlanca {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .calculadora {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .calculadora .pantalla {
+    width: 100%;
+  }
+
+  .calculadora-ahorro {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .resultado {
+    font-size: 16px;
+    padding: 10px;
+  }
+
+  .pie {
+    font-size: 14px;
+    padding: 10px;
+  }
+}

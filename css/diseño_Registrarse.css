@@ -1,0 +1,286 @@
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+  background-color: #d6efff;
+  background-image: url("../img/fondito.png");
+  background-position: top, bottom;
+  background-repeat: no-repeat, no-repeat;
+  background-size: 100% auto, 100% auto;
+}
+
+/* Header */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background-color: #73bde4;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 50px;
+  padding: 0 40px;
+  z-index: 1000;
+}
+
+header .ArribaTxt {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* Menú lateral */
+.MenuLateral {
+  position: fixed;
+  top: 50px; left: 0;
+  width: 60px;
+  height: calc(100% - 60px);
+  background-color: #2066cf;
+  transition: width 0.4s;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 10px;
+  z-index: 500;
+  box-shadow: 1px 0 3px rgba(0,0,0,0.3);
+}
+
+.MenuLateral a.activo {
+  background-color: #3a0a85;
+  color: white;
+  font-weight: bold;
+  border-left: 4px solid #ffffff;
+}
+
+.MenuLateral.open { width: 200px; }
+
+.MenuLateral a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  text-decoration: none;
+  color: white;
+  font-size: 16px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: background 0.3s;
+}
+
+.MenuLateral a:hover { background-color: #2c0a6e; }
+
+.MenuLateral .text { display: none; }
+.MenuLateral.open .text { display: inline; }
+
+/* Botón menú */
+.menu-btn {
+  font-size: 24px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: white;
+  margin: 10px auto;
+  align-self: center;
+  transition: all 0.3s ease;
+}
+
+/* Usuario */
+.usuario-menu { position: relative; display: inline-block; }
+.usuario-btn { background: none; border: none; font-size: 16px; cursor: pointer; color: #003366; }
+.menu-usuario {
+  display: none;
+  position: absolute;
+  right: 0;
+  background-color: white;
+  min-width: 150px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  z-index: 1;
+}
+.menu-usuario a { color: black; padding: 10px; text-decoration: none; display: block; }
+.menu-usuario a:hover { background-color: #f1f1f1; }
+
+/* Contenido */
+.contenido {
+  flex: 1;
+  margin-top: 115px;
+  margin-left: 60px;
+  padding: 20px;
+  transition: margin-left 0.3s;
+  padding-bottom: 100px;
+}
+.MenuLateral.open ~ .contenido { margin-left: 200px; }
+
+/* Formulario Registro */
+.Registro {
+  max-width: 400px;
+  margin: 0 auto;
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  text-align: left;
+}
+
+.Registro h1 {
+  text-align: center;
+  color: #260761;
+  margin-bottom: 20px;
+}
+
+.Registro label {
+  display: block;
+  font-weight: bold;
+  color: #260761;
+  margin-bottom: 6px;
+}
+
+/* Inputs y selects */
+.Registro input,
+.Registro select {
+  width: 95%;          /* más angosto, alineado a la izquierda */
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.3s ease;
+}
+
+.Registro input:focus,
+.Registro select:focus {
+  outline: none;
+  border-color: #73bde4;
+}
+
+/* Botones */
+.botones {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.Registro .btn1 {
+  background-color: #feca35;
+  color: #260761;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 18px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+.Registro .btn1:hover {
+  transform: scale(1.05);
+  background-color: #ffd966;
+}
+
+.Registro .btn2 {
+  background-color: #260761;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 18px;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+.Registro .btn2:hover {
+  transform: scale(1.05);
+  background-color: #3a0a85;
+}
+
+/* Footer */
+.pie {
+  background-color: #66a7df;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: auto;
+  z-index: 2000;
+}
+
+/* ============================= */
+/* RESPONSIVIDAD GENERAL         */
+/* ============================= */
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+    padding: 10px;
+    height: auto;
+  }
+
+  .MenuLateral {
+    position: relative;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    justify-content: space-around;
+  }
+
+  .MenuLateral a {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .MenuLateral .text { display: inline; }
+
+  .contenido {
+    margin-left: 0;
+    margin-top: 80px;
+  }
+
+  .Registro {
+    width: 95%;
+    padding: 20px;
+  }
+
+  .Registro input,
+  .Registro select {
+    width: 100%; /* en tablet ocupa todo el ancho */
+  }
+
+  .botones {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .Registro .btn1,
+  .Registro .btn2 {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  header .ArribaTxt { font-size: 16px; }
+
+  .Registro h1 { font-size: 22px; }
+
+  .Registro label { font-size: 12px; }
+
+  .Registro input,
+  .Registro select {
+    font-size: 14px;
+    padding: 8px;
+    width: 100%;
+  }
+
+  .Registro .btn1,
+  .Registro .btn2 {
+    font-size: 14px;
+    padding: 10px;
+    width: 100%;
+  }
+
+  .pie {
+    font-size: 14px;
+    padding: 10px;
+  }
+}

@@ -1,0 +1,295 @@
+html, body {
+  height: 100%;   /* ocupa toda la altura de la ventana */
+  margin: 0;      /* elimina márgenes por defecto */
+}
+
+body {
+  display: flex;                /* usa flexbox para organizar */
+  flex-direction: column;       /* organiza en columna (header, contenido, footer) */
+  font-family: Arial, sans-serif; 
+  background-color: #d6efff;    
+  background-image: url("../img/fondito.png"); 
+  background-position: top, bottom; /* coloca la imagen arriba y abajo */
+  background-repeat: no-repeat, no-repeat; /* evita que se repita */
+  background-size: 100% auto, 100% auto; /* ajusta ancho completo */
+}
+
+/* Header  */
+header {
+  position: fixed;              /* se mantiene fijo en la parte superior */
+  top: 0; left: 0; right: 0;    /* ocupa todo el ancho */
+  background-color: #73bde4;   
+  color: white;                 
+  display: flex;                
+  justify-content: space-between; 
+  align-items: center;          
+  height: 50px;                 
+  padding: 0 40px;              
+  z-index: 1000;                /* prioridad para estar encima */
+}
+
+header .ArribaTxt {
+  font-size: 20px;              
+  font-weight: bold;            
+}
+
+/* Menú lateral  */
+.MenuLateral {
+  position: fixed;              /* fijo en la izquierda */
+  top: 50px; left: 0;           /* debajo del header */
+  width: 60px;                  
+  height: calc(100% - 60px);    /* ocupa todo el alto menos header y footer */
+  background-color: #2066cf;    
+  transition: width 0.4s;       /* animación al abrir */
+  display: flex;               
+  flex-direction: column;       
+  align-items: flex-start;      /* alinea a la izquierda */
+  padding-top: 10px;            /* espacio arriba */
+  z-index: 500;                 /* prioridad media osea no como el de 1000 del header */
+  box-shadow: 1px 0 3px rgba(0,0,0,0.3); 
+}
+
+/*  Aqui es el marcador del menu lateral aqui puedo ver en que pagina estoy */
+.MenuLateral a.activo {
+  background-color: #3a0a85;    /* color de fondo activo */
+  color: white;                 
+  font-weight: bold;            
+  border-left: 4px solid #ffffff; /* borde blanco a la izquierda */
+}
+
+/* Menu que se abre  */
+.MenuLateral.open {
+  width: 200px;                 /* ancho cuando se abre */
+}
+
+/* Diseño de los links */
+.MenuLateral a {
+  display: flex;                /* icono y el texto en fila */
+  align-items: center;         
+  gap: 10px;                    /* espacio entre icono y texto */
+  padding: 12px 20px;           /* espacio interno */
+  text-decoration: none;        /* sin subrayado */
+  color: white;                 
+  font-size: 16px;              
+  width: 100%;                 
+  box-sizing: border-box;       /* incluye padding en el ancho */
+  transition: background 0.3s;  /* animación al pasar el mouse */
+}
+
+.MenuLateral a:hover {
+  background-color: #2c0a6e;    /* color al pasar el mouse */
+}
+
+.MenuLateral .text {
+  display: none;                /* oculta texto  */
+}
+
+.MenuLateral.open .text {
+  display: inline;              /* muestra el texto cuando esta abierto */
+}
+
+/*  Botón para abrir/cerrar menu */
+.menu-btn {
+  font-size: 24px;              /* tamaño del icono */
+  cursor: pointer;              /* cursor tipo mano */
+  background: none;             /* sin fondo */
+  border: none;                 /* sin borde */
+  color: white;                 
+  margin: 10px 20px;            /* espacio alrededor */
+  align-self: center;       /* alineado a la izquierda */
+  transition: all 0.3s ease;    /* animacionsita lo que tarda en abrir */
+}
+
+.MenuLateral.open .menu-btn {
+  align-self: center;           /* centrado cuando está abierto */
+  margin: 10px auto;          
+}
+
+.usuario-menu {
+  position: relative;
+  display: inline-block;
+}
+
+.usuario-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: #003366; /* azul oscuro */
+}
+
+.menu-usuario {
+  display: none;
+  position: absolute;
+  right: 0;
+  background-color: white;
+  min-width: 150px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  z-index: 1;
+}
+
+.menu-usuario a {
+  color: black;
+  padding: 10px;
+  text-decoration: none;
+  display: block;
+}
+
+.menu-usuario a:hover {
+  background-color: #f1f1f1;
+}
+
+
+
+
+/* DE AQUI PA ABAJO CONTENIDO*/
+/* DE AQUI PA ABAJO CONTENIDO*/
+/* DE AQUI PA ABAJO CONTENIDO*/
+
+
+
+.titulo-editar {
+  text-align: center;             
+  margin-top: 80px;               
+  font-size: 24px;                 
+  color: #2066cf;                
+}
+
+/* Contenedor del formulario  */
+.form-contenedor {
+  display: flex;                   
+  justify-content: center;        
+  align-items: center;             
+  min-height: 70vh;                /* ocupa casi toda la pantalla */
+}
+
+/* Caja del form de edición */
+.form-editar {
+  display: flex;                   
+  flex-direction: column;
+  align-items: center;             
+  background: #fff;               
+  padding: 20px;                 
+  border-radius: 10px;             
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  width: 100%;                    
+  max-width: 400px;               
+}
+
+.input-editar {
+  width: 100%;                     
+  margin: 10px 0;                 
+  padding: 10px;                   
+  border: 1px solid #ccc;        
+  border-radius: 6px;           
+  font-size: 16px;                
+}
+
+/* Botón de actualizar */
+.btn-editar {
+  width: 100%;                    
+  margin-top: 15px;                
+  padding: 10px;                   
+  background-color: #73bde4;       
+  color: white;                    
+  font-weight: bold;              
+  border: none;                   
+  border-radius: 6px;              
+  cursor: pointer;                
+  transition: background 0.3s;     
+}
+
+.btn-editar:hover {
+  background-color: #2066cf;       /* azul más oscuro al pasar el mouse */
+}
+
+/* Footer  */
+.pie {
+  background-color: #66a7df;      
+  color: white;                 
+  text-align: center;              
+  padding: 15px;                 
+  margin-top: auto;                /* empuja al fondo con flex */
+}
+
+
+/* ============================= */
+/* RESPONSIVIDAD GENERAL         */
+/* ============================= */
+
+/* Ajustes generales */
+.contenido, .CajaBlanca, .form-editar {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+  box-sizing: border-box;
+}
+
+/* Imágenes responsivas */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Botones e inputs adaptables */
+button, input {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+}
+
+/* ===== Tablets (pantallas <= 768px) ===== */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+    padding: 10px;
+    height: auto;
+  }
+
+  .MenuLateral {
+    position: relative;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    justify-content: space-around;
+  }
+
+  .MenuLateral a {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .MenuLateral .text {
+    display: inline; /* mostrar texto siempre en móvil/tablet */
+  }
+}
+
+/* ===== Celulares (pantallas <= 480px) ===== */
+@media (max-width: 480px) {
+  header .ArribaTxt {
+    font-size: 16px;
+  }
+
+  .CajaBlanca, .form-editar {
+    width: 95%;
+    max-width: none;
+    padding: 15px;
+  }
+
+  .input-editar {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  .btn-editar, .btn1, .btn2 {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  .pie {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
+
